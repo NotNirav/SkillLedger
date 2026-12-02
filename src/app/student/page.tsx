@@ -3,12 +3,15 @@
 import * as React from 'react';
 import {
   Award,
+  Clock,
   Download,
   ExternalLink,
   FileCheck2,
+  GraduationCap,
   Plus,
   RefreshCw,
   ShieldAlert,
+  Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,6 +21,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { PageHeader } from '@/components/shell/page-header';
 import {
   Table,
   TableBody,
@@ -102,7 +106,6 @@ export default function StudentProfilePage() {
   const [selectedSkill, setSelectedSkill] = React.useState<StudentSkillRow | null>(null);
   const [addModalOpen, setAddModalOpen] = React.useState(false);
 
-  // Add / Attach proof form state
   const [taxonomyId, setTaxonomyId] = React.useState('');
   const [sourceType, setSourceType] = React.useState<
     '' | 'lab_submission' | 'certificate' | 'hackathon' | 'mentor_attestation' | 'learning_project'
@@ -179,9 +182,17 @@ export default function StudentProfilePage() {
 
   if (loading && !data) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-6">
         <div className="h-24 rounded-[var(--radius-lg)] bg-surface border border-border animate-pulse" />
-        <div className="h-72 rounded-[var(--radius-lg)] bg-surface border border-border animate-pulse" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-28 rounded-[var(--radius-lg)] bg-surface border border-border animate-pulse"
+            />
+          ))}
+        </div>
+        <div className="h-80 rounded-[var(--radius-lg)] bg-surface border border-border animate-pulse" />
       </div>
     );
   }
@@ -195,85 +206,105 @@ export default function StudentProfilePage() {
   ).length;
 
   const filteredSkills =
-    filterTab === 'all'
-      ? skills
-      : skills.filter((s) => s.effective_status === filterTab);
+    filterTab === 'all' ? skills : skills.filter((s) => s.effective_status === filterTab);
 
   return (
-    <div className="space-y-6">
-      {/* Header Summary */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            {profile?.full_name} — Verified Skill Profile
-          </h1>
-          <p className="text-sm text-muted mt-1 tabular-nums">
-            {profile?.tenant?.name} · B.E. {profile?.branch} (Batch {profile?.batch_year}) · CGPA{' '}
-            {Number(profile?.cgpa ?? 0).toFixed(2)} · Backlogs: {profile?.active_backlogs ?? 0}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" onClick={() => setAddModalOpen(true)}>
-            <Plus className="h-4 w-4" />
-            Claim / attach proof
-          </Button>
-          <a href="/api/student/resume" target="_blank" rel="noopener noreferrer">
-            <Button variant="primary">
-              <Download className="h-4 w-4" />
-              1-Click PDF Resume
+    <div className="space-y-7">
+      <PageHeader
+        title={`${profile?.full_name ?? 'Student'} verified skill profile`}
+        description={`${profile?.tenant?.name ?? ''} · B.E. ${profile?.branch ?? ''} (Batch ${profile?.batch_year ?? ''}) · CGPA ${Number(profile?.cgpa ?? 0).toFixed(2)} · Active backlogs: ${profile?.active_backlogs ?? 0}`}
+        guideSummary="Demonstrates evidence-gated verification (no proof = never verified), 365-day auto-expiry, W3C VC export, and dynamic ATS resumes."
+        guidePoints={[
+          'Try adding a skill with "None (Claimed only)" in Claim / attach proof to verify that SkillLedger refuses to grant Verified status without linked evidence.',
+          'Click Evidence on any row to inspect ESCO, O*NET, and NSQF taxonomy mappings alongside clickable proof links.',
+          'Click 1-Click PDF Resume to generate a live ATS resume straight from verified credentials (no static PDF uploads).',
+        ]}
+        actions={
+          <>
+            <Button variant="outline" size="sm" onClick={() => setAddModalOpen(true)}>
+              <Plus className="h-4 w-4" />
+              Claim / attach proof
             </Button>
-          </a>
-        </div>
-      </div>
+            <a href="/api/student/resume" target="_blank" rel="noopener noreferrer">
+              <Button variant="primary" size="sm">
+                <Download className="h-4 w-4" />
+                1-Click PDF Resume
+              </Button>
+            </a>
+          </>
+        }
+      />
 
       {/* Key Metrics */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
-          <CardContent className="p-4">
-            <p className="text-xs font-medium text-muted">Verified skills</p>
-            <p className="mt-1 text-2xl font-bold text-verified tabular-nums">{verifiedCount}</p>
-            <p className="mt-0.5 text-xs text-muted">Backed by &lt;=365d proof</p>
+          <CardContent className="p-5 flex items-start justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-muted">Verified skills</p>
+              <p className="mt-2 text-2xl font-bold text-verified tabular-nums">{verifiedCount}</p>
+              <p className="mt-1 text-xs text-muted">Backed by &lt;=365d proof</p>
+            </div>
+            <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-verified-bg text-verified">
+              <Award className="h-5 w-5" />
+            </span>
           </CardContent>
         </Card>
+
         <Card>
-          <CardContent className="p-4">
-            <p className="text-xs font-medium text-muted">Pending / claimed</p>
-            <p className="mt-1 text-2xl font-bold text-foreground tabular-nums">{claimedCount}</p>
-            <p className="mt-0.5 text-xs text-muted">Need proof or attestation</p>
+          <CardContent className="p-5 flex items-start justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-muted">Claimed / pending</p>
+              <p className="mt-2 text-2xl font-bold text-foreground tabular-nums">{claimedCount}</p>
+              <p className="mt-1 text-xs text-muted">Need proof or attestation</p>
+            </div>
+            <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-surface-subtle text-foreground">
+              <Sparkles className="h-5 w-5" />
+            </span>
           </CardContent>
         </Card>
+
         <Card>
-          <CardContent className="p-4">
-            <p className="text-xs font-medium text-muted">Expired (&gt;365d)</p>
-            <p className="mt-1 text-2xl font-bold text-expired tabular-nums">{expiredCount}</p>
-            <p className="mt-0.5 text-xs text-muted">Refresh proof to re-verify</p>
+          <CardContent className="p-5 flex items-start justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-muted">Expired (&gt;365d)</p>
+              <p className="mt-2 text-2xl font-bold text-expired tabular-nums">{expiredCount}</p>
+              <p className="mt-1 text-xs text-muted">Refresh proof to re-verify</p>
+            </div>
+            <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-expired-bg text-expired">
+              <Clock className="h-5 w-5" />
+            </span>
           </CardContent>
         </Card>
+
         <Card>
-          <CardContent className="p-4">
-            <p className="text-xs font-medium text-muted">Academic standing</p>
-            <p className="mt-1 text-2xl font-bold text-foreground tabular-nums">
-              {Number(profile?.cgpa ?? 0).toFixed(2)} CGPA
-            </p>
-            <p className="mt-0.5 text-xs text-muted">
-              Offers: {profile?.existing_offers ?? 0} · Status: {profile?.placement_status}
-            </p>
+          <CardContent className="p-5 flex items-start justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-muted">Academic standing</p>
+              <p className="mt-2 text-2xl font-bold text-foreground tabular-nums">
+                {Number(profile?.cgpa ?? 0).toFixed(2)} CGPA
+              </p>
+              <p className="mt-1 text-xs text-muted">
+                Offers: {profile?.existing_offers ?? 0} · {profile?.placement_status}
+              </p>
+            </div>
+            <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-primary-soft text-primary">
+              <GraduationCap className="h-5 w-5" />
+            </span>
           </CardContent>
         </Card>
       </div>
 
       {expiredCount > 0 ? (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[var(--radius-md)] border border-expired/40 bg-expired-bg/70 px-4 py-3 text-sm text-foreground">
-          <div className="flex items-start gap-2.5">
-            <ShieldAlert className="h-4 w-4 text-expired shrink-0 mt-0.5" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-expired/35 bg-expired-bg/70 px-5 py-4 text-sm text-foreground">
+          <div className="flex items-start gap-3">
+            <ShieldAlert className="h-4.5 w-4.5 text-expired shrink-0 mt-0.5" />
             <span>
-              <strong>{expiredCount} skill(s)</strong> automatically transitioned to{' '}
+              <strong>{expiredCount} skill(s)</strong> transitioned automatically to{' '}
               <strong>Expired</strong> because linked evidence is over 365 days old. Attach a fresh
               lab, GitHub repo, or mentor sign-off to restore verification.
             </span>
           </div>
-          <Button size="sm" variant="outline" onClick={() => setAddModalOpen(true)}>
+          <Button size="sm" variant="outline" onClick={() => setAddModalOpen(true)} className="shrink-0">
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh proof
           </Button>
@@ -284,9 +315,10 @@ export default function StudentProfilePage() {
       <Card>
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <CardTitle>Evidence-Gated Skill Ledger</CardTitle>
-            <p className="text-sm text-muted mt-0.5">
-              Every skill maps to ESCO, O*NET, and NSQF standards. No proof equals never verified.
+            <CardTitle>Evidence-gated skill ledger</CardTitle>
+            <p className="text-sm text-muted mt-1">
+              Every skill maps to ESCO, O*NET, and NSQF standards. Skills without valid proof remain
+              unverified.
             </p>
           </div>
           <Tabs value={filterTab} onValueChange={setFilterTab} className="w-auto">
@@ -302,11 +334,11 @@ export default function StudentProfilePage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Skill &amp; Category</TableHead>
+              <TableHead>Skill &amp; category</TableHead>
               <TableHead>Taxonomy (ESCO · O*NET · NSQF)</TableHead>
               <TableHead>State</TableHead>
               <TableHead>Score</TableHead>
-              <TableHead>Proofs &amp; Expiry</TableHead>
+              <TableHead>Proofs &amp; validity</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -315,11 +347,11 @@ export default function StudentProfilePage() {
               <TableRow key={row.id}>
                 <TableCell>
                   <div className="font-semibold text-foreground">{row.taxonomy?.name}</div>
-                  <div className="text-xs text-muted">{row.taxonomy?.category}</div>
+                  <div className="text-xs text-muted mt-0.5">{row.taxonomy?.category}</div>
                 </TableCell>
                 <TableCell>
                   <div className="font-mono text-xs text-foreground">{row.taxonomy?.esco_code}</div>
-                  <div className="text-xs text-muted tabular-nums">
+                  <div className="text-xs text-muted tabular-nums mt-0.5">
                     O*NET {row.taxonomy?.onet_code} · NSQF L{row.taxonomy?.nsqf_level}
                   </div>
                 </TableCell>
@@ -335,7 +367,7 @@ export default function StudentProfilePage() {
                   <div className="text-xs text-foreground tabular-nums">
                     {row.evidence?.length ?? 0} proof artifact(s)
                   </div>
-                  <div className="text-xs text-muted tabular-nums">
+                  <div className="text-xs text-muted tabular-nums mt-0.5">
                     {row.effective_status === 'verified' && row.expires_at
                       ? `Valid until ${formatDate(row.expires_at)}`
                       : row.effective_status === 'expired'
@@ -374,7 +406,7 @@ export default function StudentProfilePage() {
         onOpenChange={(open) => {
           if (!open) setSelectedSkill(null);
         }}
-        title={selectedSkill ? `${selectedSkill.taxonomy?.name} Evidence Ledger` : 'Evidence'}
+        title={selectedSkill ? `${selectedSkill.taxonomy?.name} evidence ledger` : 'Evidence'}
         description={selectedSkill?.status_reason}
       >
         {selectedSkill ? (
@@ -395,7 +427,7 @@ export default function StudentProfilePage() {
 
             <div className="space-y-1.5">
               <p className="text-xs font-semibold text-muted">Taxonomy alignment</p>
-              <div className="rounded-[var(--radius-md)] bg-surface-subtle p-3 font-mono text-xs space-y-1">
+              <div className="rounded-[var(--radius-md)] bg-surface-subtle p-3.5 font-mono text-xs space-y-1">
                 <div>ESCO URI: {selectedSkill.taxonomy?.esco_uri}</div>
                 <div>ESCO Code: {selectedSkill.taxonomy?.esco_code}</div>
                 <div>O*NET Code: {selectedSkill.taxonomy?.onet_code}</div>
@@ -412,15 +444,12 @@ export default function StudentProfilePage() {
                   No proof attached yet. Claims alone never unlock Verified status.
                 </p>
               ) : (
-                <div className="space-y-2.5">
+                <div className="divide-y divide-border border border-border rounded-[var(--radius-md)]">
                   {selectedSkill.evidence.map((ev) => (
-                    <div
-                      key={ev.id}
-                      className="rounded-[var(--radius-md)] border border-border p-3.5 space-y-1"
-                    >
+                    <div key={ev.id} className="p-3.5 space-y-1">
                       <div className="flex items-start justify-between gap-2">
                         <span className="text-sm font-medium text-foreground">{ev.title}</span>
-                        <Badge status="neutral">{ev.source_type}</Badge>
+                        <span className="text-xs font-mono text-muted">{ev.source_type}</span>
                       </div>
                       <p className="text-xs text-muted tabular-nums">
                         Date: {formatDate(ev.evidence_date)} · Verifier:{' '}
@@ -455,7 +484,7 @@ export default function StudentProfilePage() {
         <form onSubmit={handleAddSkillOrProof} className="space-y-4">
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-foreground block">
-              ESCO / O*NET Skill
+              ESCO / O*NET skill
             </label>
             <Select value={taxonomyId} onChange={(e) => setTaxonomyId(e.target.value)} required>
               {(data?.taxonomy ?? []).map((t) => (
@@ -484,7 +513,7 @@ export default function StudentProfilePage() {
                 )
               }
             >
-              <option value="">None (Claimed only — not verified)</option>
+              <option value="">None (Claimed only, not verified)</option>
               <option value="lab_submission">College Lab Submission</option>
               <option value="certificate">Verified Course Certificate</option>
               <option value="mentor_attestation">Faculty / Mentor Attestation</option>
@@ -519,7 +548,7 @@ export default function StudentProfilePage() {
               </div>
               <div className="space-y-1.5">
                 <label className="text-xs font-medium text-foreground block">
-                  Verifier / Faculty Name
+                  Verifier / Faculty name
                 </label>
                 <Input
                   placeholder="e.g. Prof. Vivek Sawant"

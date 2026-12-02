@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 
 interface ConsentRecord {
@@ -167,16 +168,17 @@ export default function StudentImportPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Safe Code &amp; Non-Repo Proof Import
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Consent-gated read-only ingestion from GitHub and LeetCode, plus equal pathways for
-          college labs, certificates, hackathons, and mentor sign-offs.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Safe code and non-repo proof import"
+        description="Consent-gated read-only ingestion from GitHub and LeetCode, plus equal pathways for college labs, certificates, hackathons, and mentor sign-offs."
+        guideSummary="Demonstrates DPDP consent-gated ingestion and authenticity checking without unreliable AI-code detectors."
+        guidePoints={[
+          'GitHub and LeetCode syncs check active DPDP consent first; revoking consent in Privacy & DPDP immediately blocks ingestion.',
+          'GitHub analysis inspects commit-history coherence and repository recency rather than displaying unreliable AI-code detection scores.',
+          'Students without heavy GitHub activity can submit departmental labs, certificates, or faculty sign-offs below with equal verification status.',
+        ]}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* GitHub Ingestor */}

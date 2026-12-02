@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 
 interface Milestone {
@@ -86,25 +87,25 @@ export default function StudentLearningPathPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Personal Proof-Producing Learning Path
-          </h1>
-          <p className="text-sm text-muted mt-1">
-            Synthesized from your Mock Drive report and target company gaps. Every completed task
-            generates fresh skill evidence, then unlocks your retake loop.
-          </p>
-        </div>
-
-        <Link href="/student/mock-drive">
-          <Button variant="outline">
-            <TerminalSquare className="h-4 w-4" />
-            Retake Mock Drive
-          </Button>
-        </Link>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Personal proof-producing learning path"
+        description="Synthesized from your Mock Drive report and target company gaps. Every completed task attaches fresh skill evidence and unlocks your retake loop."
+        guideSummary="Closes the loop between skill gaps and verified credentials: submitting a milestone proof immediately upgrades that skill in your ledger."
+        guidePoints={[
+          'Each milestone targets a missing JD skill (such as Docker) identified by your Mock Drive or company fit breakdown.',
+          'Paste a repo or lab URL and click Submit proof & verify skill to attach fresh evidence and transition the skill status to Verified.',
+          'After completing milestones, return to Companies & drives to see your verified fit percentage rise automatically.',
+        ]}
+        actions={
+          <Link href="/student/mock-drive">
+            <Button variant="outline" size="sm">
+              <TerminalSquare className="h-4 w-4" />
+              Retake Mock Drive
+            </Button>
+          </Link>
+        }
+      />
 
       {loading ? (
         <div className="h-56 rounded-[var(--radius-lg)] bg-surface border border-border animate-pulse" />

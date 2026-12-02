@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { EmptyState } from '@/components/ui/empty-state';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 import { formatDateTime } from '@/lib/utils';
 
@@ -93,16 +94,17 @@ export default function AdminApprovalsPage() {
   const resolvedQueue = queue.filter((q) => q.status !== 'pending');
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Human-in-the-Loop Approval Inbox (&ldquo;AI Helps, Human Decides&rdquo;)
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          AI agents never mutate student eligibility, risk tags, shortlists, or drive dates
-          autonomously. Every proposal waits here for explicit T&amp;P Officer approval or override.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Human-in-the-loop approval inbox"
+        description="AI agents never mutate student eligibility, risk tags, shortlists, or drive dates autonomously. Every proposal waits here for explicit T&P officer approval or override."
+        guideSummary="Demonstrates the core invariant: AI Helps, Human Decides. Every approval, override, or rejection writes to the SHA-256 audit chain."
+        guidePoints={[
+          'Inspect each AI proposal rationale, contributing factors, and confidence score before choosing Approve, Override, or Reject.',
+          'Review student eligibility appeals submitted from the Student Drives page with attached proof URLs.',
+          'Open the Audit log drawer in the top bar right after clicking Approve to verify the new hash-chained entry.',
+        ]}
+      />
 
       {loading ? (
         <div className="h-64 rounded-[var(--radius-lg)] bg-surface border border-border animate-pulse" />
@@ -202,7 +204,7 @@ export default function AdminApprovalsPage() {
                       <div>
                         <p className="text-sm font-semibold text-foreground">
                           {ap.student?.full_name} ({ap.student?.branch} · CGPA{' '}
-                          {Number(ap.student?.cgpa ?? 0).toFixed(2)}) — {ap.drive?.title}
+                          {Number(ap.student?.cgpa ?? 0).toFixed(2)}) | {ap.drive?.title}
                         </p>
                         <p className="text-xs text-muted mt-0.5 tabular-nums">
                           Submitted {formatDateTime(ap.created_at)}

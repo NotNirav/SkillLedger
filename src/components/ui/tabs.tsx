@@ -45,7 +45,7 @@ export function TabsList({ className, children }: { className?: string; children
     <div
       role="tablist"
       className={cn(
-        'inline-flex flex-wrap items-center gap-1 rounded-[var(--radius-md)] border border-border bg-surface-subtle p-1',
+        'inline-flex flex-wrap items-center gap-1 rounded-[var(--radius-md)] border border-border bg-surface-subtle/80 p-1',
         className
       )}
     >
@@ -73,10 +73,10 @@ export function TabsTrigger({
       aria-selected={active}
       onClick={() => ctx.onValueChange(value)}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3 py-1.5 text-sm font-medium cursor-pointer transition-[background-color,color,box-shadow] duration-150',
+        'inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3.5 py-1.5 text-sm font-medium cursor-pointer transition-[background-color,color,box-shadow] duration-180 ease-[cubic-bezier(0.22,1,0.36,1)]',
         active
-          ? 'bg-surface text-foreground shadow-xs border border-border'
-          : 'text-muted hover:text-foreground border border-transparent',
+          ? 'bg-surface text-foreground shadow-[0_1px_3px_rgba(11,19,36,0.08)]'
+          : 'text-muted hover:text-foreground',
         className
       )}
     >

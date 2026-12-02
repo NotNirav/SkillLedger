@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 
 interface JdRow {
@@ -86,16 +87,16 @@ export default function RecruiterJdsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Job Description Ingestion &amp; Skill Demand Parser
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Publish role specifications and automatically map required engineering competencies to
-          ESCO/O*NET skill slugs.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Job description ingestion and skill parser"
+        description="Publish role specifications and map required engineering competencies automatically to ESCO and O*NET skill slugs."
+        guideSummary="Publishing a JD updates live campus demand signals used by the T&P Industry Skill-Gap Profiler and student target company fit."
+        guidePoints={[
+          'Paste role requirements mentioning skills like TypeScript, PostgreSQL, Docker, or Kubernetes to extract taxonomy slugs automatically.',
+          'Published JDs immediately appear in Student Companies & drives fit calculations and Admin skill-gap scans.',
+        ]}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <Card className="lg:col-span-5">
@@ -164,7 +165,7 @@ export default function RecruiterJdsPage() {
               <CardHeader className="flex flex-row items-start justify-between gap-2 pb-3">
                 <div>
                   <CardTitle className="text-base">
-                    {jd.company?.name} — {jd.title}
+                    {jd.company?.name} · {jd.title}
                   </CardTitle>
                   <CardDescription className="tabular-nums">
                     {jd.ctc_lpa} LPA · {jd.location} · Min CGPA {jd.min_cgpa}

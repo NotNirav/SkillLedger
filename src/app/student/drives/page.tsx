@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 import { formatDate } from '@/lib/utils';
 
@@ -108,16 +109,17 @@ export default function StudentDrivesPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Target Companies, Skill Gaps &amp; Campus Drives
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Compares your verified skills against live JDs and explains deterministic drive eligibility
-          by rule version.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Target companies, skill gaps, and campus drives"
+        description="Compares your verified skills against live JDs and explains deterministic drive eligibility by immutable rule version."
+        guideSummary="Every campus drive eligibility decision lists explicit pass/fail reason codes and supports human-reviewed appeals."
+        guidePoints={[
+          'Target company fit percentages count only fresh (<=365d) verified skills against each live Job Description.',
+          'Each drive displays the exact immutable rule version (v1, v2) and individual criterion checks (CGPA, backlogs, branch, required skills).',
+          'If marked Ineligible, click Submit appeal to send your rationale and proof link directly to the T&P Officer HITL Inbox.',
+        ]}
+      />
 
       {loading ? (
         <div className="h-64 rounded-[var(--radius-lg)] bg-surface border border-border animate-pulse" />
@@ -132,7 +134,7 @@ export default function StudentDrivesPage() {
                   <CardHeader className="flex flex-row items-start justify-between gap-2 pb-3">
                     <div>
                       <CardTitle className="text-base">
-                        {c.company?.name} — {c.title}
+                        {c.company?.name} · {c.title}
                       </CardTitle>
                       <CardDescription className="tabular-nums">
                         {c.ctc_lpa} LPA · {c.location} · Min CGPA {c.min_cgpa}
@@ -256,7 +258,7 @@ export default function StudentDrivesPage() {
         onOpenChange={(open) => {
           if (!open) setAppealDrive(null);
         }}
-        title={appealDrive ? `Submit Eligibility Appeal — ${appealDrive.title}` : 'Submit Appeal'}
+        title={appealDrive ? `Submit eligibility appeal: ${appealDrive.title}` : 'Submit appeal'}
         description="Appeals route directly to the T&P Officer HITL queue for human review."
       >
         <form onSubmit={submitAppeal} className="space-y-4">

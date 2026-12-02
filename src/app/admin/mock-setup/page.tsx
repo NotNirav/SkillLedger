@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 
 interface QuestionRow {
@@ -124,16 +125,17 @@ export default function AdminMockSetupPage() {
   const pendingAiQuestions = questions.filter((q) => q.approval_status === 'pending');
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Mock Drive Question Bank, AI Review &amp; Cohort Reports
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Manage unique aptitude/coding pools, approve AI-generated interview questions before live
-          student exposure, and inspect cohort mock scores.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Mock drive question bank and cohort reports"
+        description="Manage unique aptitude and coding pools, approve AI-generated interview questions before student exposure, and inspect cohort mock scores."
+        guideSummary="Enforces human oversight over AI-drafted interview prompts and tracks cohort readiness across all three mock drive rounds."
+        guidePoints={[
+          'Approve or reject pending AI-proposed Round 3 walkthrough questions before students can see them.',
+          'Add new Aptitude or Interview prompts directly to your college question pool.',
+          'Inspect per-student Aptitude (/30), Coding (/20), and Walkthrough Interview (/20) cohort scores in one table.',
+        ]}
+      />
 
       {/* Pending AI-Generated Interview Questions */}
       {pendingAiQuestions.length > 0 ? (

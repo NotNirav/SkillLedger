@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Drawer } from '@/components/ui/drawer';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 import { formatDate } from '@/lib/utils';
 
@@ -123,34 +124,35 @@ export default function RecruiterSearchPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Verified-Skill Talent Discovery
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Search strictly by fresh (&lt;=365d) proof-backed skills with transparent Match Reason
-          Codes. Non-consenting students and protected minors are excluded by PostgreSQL RLS.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Verified-skill talent discovery"
+        description="Search strictly by fresh (<=365d) proof-backed skills with transparent match reason codes. Non-consenting students and protected minors are excluded by PostgreSQL RLS."
+        guideSummary="Zero black-box ranking scores. Every match explains exact verified skills and routes shortlist proposals through T&P officer confirmation."
+        guidePoints={[
+          'Toggle required skills below to filter candidates deterministically; expired (>365d) or claimed-only skills never satisfy a filter.',
+          'Click Inspect evidence proofs on any student to open clickable GitHub repos, labs, and faculty attestations.',
+          'Click Propose shortlist (HITL) to stage a shortlist proposal for T&P Officer confirmation in the Admin HITL Inbox.',
+        ]}
+      />
 
       {/* Filters */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <SearchCheck className="h-4 w-4 text-primary" />
-            Deterministic Skill &amp; Eligibility Filters
+            Deterministic skill and eligibility filters
           </CardTitle>
           <CardDescription>
-            Zero black-box ranking scores. Every match explains exact verified skills and academic criteria.
+            Every filter criterion translates directly into visible Match Reason Codes below.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
+        <CardContent className="space-y-5">
+          <div className="space-y-2">
             <span className="text-xs font-medium text-foreground block">
               Required verified skills ({selectedSkills.length} selected)
             </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {taxonomy.slice(0, 12).map((t) => {
                 const active = selectedSkills.includes(t.slug);
                 return (
@@ -158,10 +160,10 @@ export default function RecruiterSearchPage() {
                     key={t.slug}
                     type="button"
                     onClick={() => toggleSkill(t.slug)}
-                    className={`rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs cursor-pointer transition-colors duration-150 ${
+                    className={`rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs cursor-pointer transition-[background-color,border-color,color] duration-150 ${
                       active
                         ? 'border-primary bg-primary text-primary-foreground font-medium'
-                        : 'border-border bg-surface text-muted hover:text-foreground'
+                        : 'border-border bg-surface text-muted hover:text-foreground hover:border-border-strong'
                     }`}
                   >
                     {t.name}
@@ -171,9 +173,9 @@ export default function RecruiterSearchPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1">Min CGPA</label>
+              <label className="text-xs font-medium text-foreground block mb-1.5">Min CGPA</label>
               <Input
                 type="number"
                 step="0.1"
@@ -184,7 +186,7 @@ export default function RecruiterSearchPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1">Branch</label>
+              <label className="text-xs font-medium text-foreground block mb-1.5">Branch</label>
               <Select value={branch} onChange={(e) => setBranch(e.target.value)}>
                 <option value="ALL">All branches</option>
                 <option value="COMPS">COMPS</option>
@@ -194,7 +196,7 @@ export default function RecruiterSearchPage() {
               </Select>
             </div>
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1">
+              <label className="text-xs font-medium text-foreground block mb-1.5">
                 Target drive for shortlisting
               </label>
               <Select value={targetDriveId} onChange={(e) => setTargetDriveId(e.target.value)}>
@@ -211,11 +213,13 @@ export default function RecruiterSearchPage() {
 
       {/* Candidate Results */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold text-foreground tabular-nums">
-            Matching Consenting Candidates ({candidates.length})
+            Matching consenting candidates ({candidates.length})
           </h2>
-          <Badge status="verified">DPDP Consent &amp; RLS Enforced</Badge>
+          <p className="text-xs text-muted">
+            DPDP recruiter_visibility consent &amp; PostgreSQL RLS enforced
+          </p>
         </div>
 
         {loading ? (
@@ -233,19 +237,19 @@ export default function RecruiterSearchPage() {
               const stage = targetDriveId ? cand.drive_stages[targetDriveId] : null;
               return (
                 <Card key={cand.id}>
-                  <CardContent className="p-5 space-y-4">
+                  <CardContent className="p-6 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                       <div>
-                        <div className="flex flex-wrap items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2.5">
                           <h3 className="text-base font-semibold text-foreground">
                             {cand.full_name}
                           </h3>
-                          <Badge status="neutral">
+                          <span className="text-xs font-medium text-muted">
                             {cand.branch} · Batch {cand.batch_year}
-                          </Badge>
-                          <Badge status="verified" className="tabular-nums">
+                          </span>
+                          <span className="text-xs font-semibold text-verified tabular-nums">
                             CGPA {cand.cgpa.toFixed(2)}
-                          </Badge>
+                          </span>
                           {stage ? (
                             <Badge status="evidence_linked">{stage.replace(/_/g, ' ')}</Badge>
                           ) : null}
@@ -277,11 +281,11 @@ export default function RecruiterSearchPage() {
                     </div>
 
                     {/* Explicit Match Reason Codes */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-border/80">
                       {cand.match_reason_codes.map((rc) => (
                         <div
                           key={rc.code}
-                          className="flex items-start gap-2 rounded-[var(--radius-sm)] border border-border bg-surface-subtle/40 px-3 py-2 text-xs"
+                          className="flex items-start gap-2 rounded-[var(--radius-sm)] bg-surface-hover px-3.5 py-2.5 text-xs"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5 text-verified shrink-0 mt-0.5" />
                           <div>
@@ -305,7 +309,7 @@ export default function RecruiterSearchPage() {
         onOpenChange={(open) => {
           if (!open) setInspectCandidate(null);
         }}
-        title={inspectCandidate ? `${inspectCandidate.full_name} — Verified Proof Ledger` : 'Evidence'}
+        title={inspectCandidate ? `${inspectCandidate.full_name} verified proof ledger` : 'Evidence'}
         description="Every skill listed here is backed by non-expired (<=365d) evidence links."
       >
         {inspectCandidate ? (
@@ -316,19 +320,19 @@ export default function RecruiterSearchPage() {
             </div>
 
             {inspectCandidate.verified_skills.map((sk) => (
-              <div key={sk.slug} className="rounded-[var(--radius-md)] border border-border p-3.5 space-y-2">
+              <div key={sk.slug} className="rounded-[var(--radius-md)] border border-border p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-foreground">{sk.name}</span>
                   <Badge status="verified">{sk.proficiency_score}/100</Badge>
                 </div>
-                <p className="font-mono text-[11px] text-muted">
+                <p className="font-mono text-xs text-muted">
                   {sk.esco_code} · O*NET {sk.onet_code} · NSQF L{sk.nsqf_level}
                 </p>
-                <div className="space-y-1.5 pt-1">
+                <div className="space-y-2 pt-1">
                   {sk.evidence.map((ev) => (
-                    <div key={ev.id} className="text-xs border-t border-border pt-1.5">
+                    <div key={ev.id} className="text-xs border-t border-border/80 pt-2">
                       <p className="font-medium text-foreground">{ev.title}</p>
-                      <p className="text-muted">
+                      <p className="text-muted mt-0.5">
                         {ev.source_type} · {formatDate(ev.evidence_date)} · {ev.verifier_name}
                       </p>
                       {ev.source_url ? (
@@ -336,7 +340,7 @@ export default function RecruiterSearchPage() {
                           href={ev.source_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-primary hover:underline mt-0.5"
+                          className="inline-flex items-center gap-1 text-primary hover:underline mt-1"
                         >
                           Verify proof artifact <ExternalLink className="h-3 w-3" />
                         </a>

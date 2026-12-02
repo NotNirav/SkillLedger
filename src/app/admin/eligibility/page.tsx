@@ -15,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 import { formatDateTime } from '@/lib/utils';
 
@@ -132,16 +133,17 @@ export default function AdminEligibilityPage() {
   const driveEvals = evaluations.filter((e) => e.drive_id === selectedDriveId);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Declarative Versioned Eligibility Engine
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Build immutable rule versions (`v1`, `v2`, `v3`...) and inspect reproducible student
-          reason codes without opaque ranking scores.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Declarative versioned eligibility engine"
+        description="Publish immutable rule versions (v1, v2, v3) and inspect reproducible student reason codes without opaque ranking scores."
+        guideSummary="Every rule publication snapshots student inputs and saves plain-language pass/fail reason codes so every decision is reproducible and appealable."
+        guidePoints={[
+          'Adjust CGPA, backlogs, branches, or required verified skills on the left, then publish a new immutable rule version.',
+          'Expired (>365d) or claimed-only skills automatically fail required skill checks, ensuring evidence-gated eligibility.',
+          'Students can see the exact rule version and reason codes in their Drives page and submit formal appeals to the HITL Inbox.',
+        ]}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Rule Builder */}

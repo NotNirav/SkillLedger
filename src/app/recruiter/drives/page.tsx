@@ -17,6 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 import { formatDate } from '@/lib/utils';
 
@@ -100,16 +101,16 @@ export default function RecruiterDrivesPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Drive Pipeline, Structured Interview Feedback &amp; Offers
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Track T&amp;P-approved shortlists, submit structured rubric evaluations (problem solving,
-          system design, walkthrough authenticity), and record final offers.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Drive pipeline, rubric feedback, and offers"
+        description="Track T&P-approved shortlists, submit structured rubric evaluations (problem solving, system design, walkthrough authenticity), and record final offers."
+        guideSummary="Shortlists proposed in Talent Search enter shortlist_proposed until T&P confirmation; all interview rubric scores are audit-logged."
+        guidePoints={[
+          'Click Evaluate on any candidate row to submit structured 1-5 rubric ratings and advance stage to Interviewed, Offered, or Rejected.',
+          'Walkthrough authenticity measures genuine project understanding rather than relying on AI-code detection scores.',
+        ]}
+      />
 
       {/* Campus Drive Schedule */}
       <Card>
@@ -201,7 +202,7 @@ export default function RecruiterDrivesPage() {
         onOpenChange={(open) => {
           if (!open) setActiveApp(null);
         }}
-        title={activeApp ? `Structured Rubric Evaluation — ${activeApp.student?.full_name}` : 'Evaluate'}
+        title={activeApp ? `Structured rubric evaluation: ${activeApp.student?.full_name}` : 'Evaluate'}
         description="Rate technical problem solving, architecture, and walkthrough authenticity (1–5)."
       >
         <form onSubmit={saveFeedback} className="space-y-4">

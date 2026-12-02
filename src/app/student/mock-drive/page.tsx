@@ -9,6 +9,7 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 import type { CodeExecutionResponse, SupportedLanguage } from '@/lib/engines/code-runner';
 
@@ -190,35 +191,35 @@ export default function StudentMockDrivePage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            3-Round Interactive Mock Drive Studio
-          </h1>
-          <p className="text-sm text-muted mt-1">
-            Round 1 unique 30-Q aptitude · Round 2 live 2x10 coding test · Round 3 repo walkthrough
-            &amp; live modification interview.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Select
-            value={targetRole}
-            onChange={(e) => setTargetRole(e.target.value)}
-            className="w-60"
-            aria-label="Target role"
-          >
-            <option value="Full-Stack Software Engineer">Full-Stack Software Engineer</option>
-            <option value="Backend & Systems Engineer">Backend &amp; Systems Engineer</option>
-            <option value="Cloud & DevOps Engineer">Cloud &amp; DevOps Engineer</option>
-          </Select>
-          <Button onClick={startMockDrive} loading={starting}>
-            <TerminalSquare className="h-4 w-4" />
-            {attemptId ? 'Restart mock drive' : 'Start 3-round mock drive'}
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="3-round interactive mock drive studio"
+        description="Round 1 unique 30-question aptitude, Round 2 live 2x10 coding machine test, and Round 3 repo walkthrough and modification interview."
+        guideSummary="Evaluates readiness across aptitude, live code execution, and repo ownership, then generates a proof-producing Learning Path."
+        guidePoints={[
+          'Click Start 3-round mock drive to generate a unique randomized aptitude pool and live executable coding tasks.',
+          'Round 2 runs real code against test cases via Piston / sandboxed VM; Round 3 verifies project ownership through walkthrough reasoning rather than AI-code detectors.',
+          'Submitting generates a composite readiness report (/70) and automatically creates targeted skill-closure tasks in Learning Path.',
+        ]}
+        actions={
+          <>
+            <Select
+              value={targetRole}
+              onChange={(e) => setTargetRole(e.target.value)}
+              className="w-60"
+              aria-label="Target role"
+            >
+              <option value="Full-Stack Software Engineer">Full-Stack Software Engineer</option>
+              <option value="Backend & Systems Engineer">Backend &amp; Systems Engineer</option>
+              <option value="Cloud & DevOps Engineer">Cloud &amp; DevOps Engineer</option>
+            </Select>
+            <Button size="sm" onClick={startMockDrive} loading={starting}>
+              <TerminalSquare className="h-4 w-4" />
+              {attemptId ? 'Restart mock drive' : 'Start 3-round mock drive'}
+            </Button>
+          </>
+        }
+      />
 
       {/* Active Mock Drive Session */}
       {attemptId ? (
@@ -436,7 +437,7 @@ export default function StudentMockDrivePage() {
         <Card>
           <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <CardTitle>Personal Readiness Report — {latestReport.target_role}</CardTitle>
+              <CardTitle>Personal readiness report: {latestReport.target_role}</CardTitle>
               <CardDescription>
                 Deterministic Aptitude + Live Coding + Walkthrough Interview Synthesis
               </CardDescription>

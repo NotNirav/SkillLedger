@@ -23,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 import { formatDateTime, truncateHash } from '@/lib/utils';
 import type { FairnessAuditReport } from '@/lib/engines/fairness-engine';
@@ -170,33 +171,33 @@ export default function AdminGovernancePage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Fairness Audit, NAAC/NIRF Exports, Audit Chain &amp; RLS Verification
-          </h1>
-          <p className="text-sm text-muted mt-1">
-            Four-Fifths (0.80) disparity monitoring, one-click accreditation reports, SHA-256 chain
-            integrity verification, and live cross-tenant RLS leak testing.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <a href="/api/admin/exports/naac-nirf?format=pdf">
-            <Button variant="outline">
-              <Download className="h-4 w-4" />
-              Export NAAC/NIRF PDF
-            </Button>
-          </a>
-          <a href="/api/admin/exports/naac-nirf?format=xlsx">
-            <Button variant="primary">
-              <FileSpreadsheet className="h-4 w-4" />
-              Export Multi-Sheet Excel
-            </Button>
-          </a>
-        </div>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Fairness audit, NAAC/NIRF exports, and RLS verification"
+        description="Four-Fifths (0.80) disparity monitoring, one-click accreditation reports, SHA-256 chain verification, and live cross-tenant RLS leak testing."
+        guideSummary="One-stop governance verification panel for judges: simulate adverse impact, run a live cross-tenant SQL leak test, and verify the SHA-256 hash chain."
+        guidePoints={[
+          'Use the What-If Rule Simulator to raise Min CGPA and observe real-time Four-Fifths (<0.80) adverse impact flags across Gender, Category, Branch, and Tier.',
+          'Click Run RLS leak test to execute live authenticated queries with your JWT against the other college tenant across 6 tables + RPC + audit immutability.',
+          'Click Verify chain integrity to recompute SHA-256 digests from Genesis to Head Hash, or download NAAC/NIRF PDF and Excel packs.',
+        ]}
+        actions={
+          <>
+            <a href="/api/admin/exports/naac-nirf?format=pdf">
+              <Button variant="outline" size="sm">
+                <Download className="h-4 w-4" />
+                Export NAAC/NIRF PDF
+              </Button>
+            </a>
+            <a href="/api/admin/exports/naac-nirf?format=xlsx">
+              <Button variant="primary" size="sm">
+                <FileSpreadsheet className="h-4 w-4" />
+                Export Multi-Sheet Excel
+              </Button>
+            </a>
+          </>
+        }
+      />
 
       {/* Four-Fifths Fairness Monitor & Simulator */}
       <Card>

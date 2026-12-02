@@ -10,10 +10,12 @@ export function PersonaSwitcher({
   currentEmail,
   currentName,
   currentTenantName,
+  currentRoleLabel,
 }: {
   currentEmail: string;
   currentName: string;
   currentTenantName: string;
+  currentRoleLabel?: string;
 }) {
   const [open, setOpen] = React.useState(false);
   const [switchingKey, setSwitchingKey] = React.useState<PersonaKey | null>(null);
@@ -86,12 +88,14 @@ export function PersonaSwitcher({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-border bg-surface px-3 text-sm font-medium text-foreground hover:bg-surface-subtle cursor-pointer transition-[background-color,border-color] duration-150"
+        className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-border bg-surface px-3 text-sm font-medium text-foreground shadow-[0_1px_2px_rgba(11,19,36,0.03)] hover:bg-surface-hover hover:border-border-strong cursor-pointer transition-[background-color,border-color] duration-150"
       >
-        <UserCheck className="h-4 w-4 text-primary shrink-0" />
-        <span className="max-w-[130px] sm:max-w-[190px] truncate">{currentName}</span>
-        <span className="hidden md:inline text-xs text-muted border-l border-border pl-2 truncate max-w-[140px]">
-          {currentTenantName}
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-soft text-primary shrink-0">
+          <UserCheck className="h-3.5 w-3.5" />
+        </span>
+        <span className="max-w-[120px] sm:max-w-[160px] truncate">{currentName}</span>
+        <span className="hidden md:inline text-xs text-muted border-l border-border pl-2 truncate max-w-[130px]">
+          {currentRoleLabel || currentTenantName}
         </span>
         <ChevronDown className="h-3.5 w-3.5 text-muted shrink-0" />
       </button>
@@ -99,20 +103,20 @@ export function PersonaSwitcher({
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 mt-2 w-80 sm:w-96 rounded-[var(--radius-lg)] border border-border bg-surface shadow-xl z-50 overflow-hidden"
+          className="absolute right-0 mt-2 w-80 sm:w-96 rounded-[var(--radius-lg)] border border-border bg-surface shadow-float z-50 overflow-hidden"
         >
-          <div className="border-b border-border bg-surface-subtle/60 px-4 py-2.5">
+          <div className="border-b border-border bg-surface-hover px-4 py-3">
             <p className="text-xs font-semibold text-foreground">
-              Switch Demo Persona (Live Supabase Auth + RLS)
+              Switch demo persona (Live Supabase Auth + RLS)
             </p>
             <p className="text-xs text-muted mt-0.5">
-              Establishes a real JWT session enforcing database tenant isolation.
+              Signs into a real JWT account enforcing PostgreSQL tenant isolation.
             </p>
           </div>
 
           <div className="max-h-[70vh] overflow-y-auto divide-y divide-border">
             <div className="p-2">
-              <div className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold text-primary">
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-primary">
                 <Building2 className="h-3.5 w-3.5" />
                 <span>Tenant A: VPPCOE&amp;VA &amp; Mumbai University</span>
               </div>
@@ -126,7 +130,7 @@ export function PersonaSwitcher({
                     onClick={() => handleSwitch(p.key)}
                     className={cn(
                       'w-full flex items-start justify-between gap-2 rounded-[var(--radius-sm)] px-2.5 py-2 text-left cursor-pointer transition-colors duration-150',
-                      isActive ? 'bg-primary/10' : 'hover:bg-surface-subtle'
+                      isActive ? 'bg-primary-soft' : 'hover:bg-surface-hover'
                     )}
                   >
                     <div className="min-w-0">
@@ -144,7 +148,7 @@ export function PersonaSwitcher({
             </div>
 
             <div className="p-2">
-              <div className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold text-expired">
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-expired">
                 <Building2 className="h-3.5 w-3.5" />
                 <span>Tenant B: Partner Tech Institute (Isolated)</span>
               </div>
@@ -158,7 +162,7 @@ export function PersonaSwitcher({
                     onClick={() => handleSwitch(p.key)}
                     className={cn(
                       'w-full flex items-start justify-between gap-2 rounded-[var(--radius-sm)] px-2.5 py-2 text-left cursor-pointer transition-colors duration-150',
-                      isActive ? 'bg-primary/10' : 'hover:bg-surface-subtle'
+                      isActive ? 'bg-primary-soft' : 'hover:bg-surface-hover'
                     )}
                   >
                     <div className="min-w-0">

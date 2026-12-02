@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 import { formatDate, formatDateTime } from '@/lib/utils';
 
@@ -201,16 +202,17 @@ export default function AdminDrivesPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Campus Drives Calendar, Bulk Mailing &amp; AI Slot Allocator
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Clash-free unified drive calendar, reusable recruiter mail outreach, and live AI
-          recruiter-reply parsing routed to HITL confirmation.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Campus drives calendar, mailing, and slot allocator"
+        description="Clash-free unified drive calendar, reusable recruiter mail outreach, and live AI recruiter-reply parsing routed to HITL confirmation."
+        guideSummary="Test the Drive Auto-Allocator by parsing a pre-filled recruiter reply that intentionally clashes with an existing campus drive date."
+        guidePoints={[
+          'Click Parse reply & stage clash-free slot on the left card to watch the AI detect the date clash, draft an eligibility rule, and stage a conflict-free slot in the HITL Inbox.',
+          'Use Bulk Mail Campaign Studio to dispatch outreach templates to partner companies with logged delivery records.',
+          'Add drives directly in the Unified Calendar below, which enforces clash protection against already-booked campus slots.',
+        ]}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {/* Interactive Recruiter Reply Simulator */}

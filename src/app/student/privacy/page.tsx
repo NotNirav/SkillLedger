@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 import { formatDateTime } from '@/lib/utils';
 
@@ -185,31 +186,31 @@ export default function StudentPrivacyPage() {
   const minorLocked = Boolean(profile?.is_minor && !profile?.parental_consent_verified);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Privacy &amp; Consent Center (DPDP Act 2023 + Rules 2025)
-          </h1>
-          <p className="text-sm text-muted mt-1">
-            Granular purpose-limited consent, instant revocation, under-18 minor protections, and
-            transparent scoring explainers.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <a href="/api/student/privacy/export">
-            <Button variant="outline">
-              <Download className="h-4 w-4" />
-              Download my data (JSON)
+    <div className="space-y-7">
+      <PageHeader
+        title="Privacy and consent center (DPDP Act 2023)"
+        description="Granular purpose-limited consent, instant revocation, under-18 minor protections, data export, and plain-language scoring explainers."
+        guideSummary="Full India DPDP Act 2023 + Rules 2025 compliance: toggle any consent off for immediate enforcement, or test as Ananya Desai for under-18 minor locks."
+        guidePoints={[
+          'Switching off GitHub Ingestion or Recruiter Visibility immediately blocks API ingestion and hides your profile from recruiters via PostgreSQL RLS.',
+          'When signed in as Ananya Desai (under-18 minor), AI profiling, predictive analytics, and recruiter visibility are locked until verifiable parental consent is confirmed.',
+          'Download a full machine-readable JSON copy of your records or invoke Right to Erasure at any time.',
+        ]}
+        actions={
+          <>
+            <a href="/api/student/privacy/export">
+              <Button variant="outline" size="sm">
+                <Download className="h-4 w-4" />
+                Download my data (JSON)
+              </Button>
+            </a>
+            <Button variant="destructive" size="sm" onClick={requestErasure} loading={erasing}>
+              <Trash2 className="h-4 w-4" />
+              Request data erasure
             </Button>
-          </a>
-          <Button variant="destructive" onClick={requestErasure} loading={erasing}>
-            <Trash2 className="h-4 w-4" />
-            Request data erasure
-          </Button>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       {/* Under-18 Minor Protection Card */}
       {profile?.is_minor ? (

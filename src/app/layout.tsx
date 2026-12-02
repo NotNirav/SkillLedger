@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'SkillLedger — Agentic Placement Intelligence Platform',
+  title: 'SkillLedger | Agentic Placement Intelligence Platform',
   description:
     'Multi-tenant, evidence-backed, explainable, and human-controlled campus placement intelligence for Quasar 5.0.',
 };

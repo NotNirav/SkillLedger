@@ -6,6 +6,7 @@ import { Sparkles, TrendingUp, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { PageHeader } from '@/components/shell/page-header';
 import { useToast } from '@/components/ui/toast';
 
 interface GapResponse {
@@ -97,25 +98,25 @@ export default function AdminIntelligencePage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Industry Skill-Gap &amp; Predictive Placement AI Agents
-          </h1>
-          <p className="text-sm text-muted mt-1">
-            Powered by Google Gemini with deterministic fallbacks. Every recommendation includes
-            plain-language factors and routes to HITL review before affecting students.
-          </p>
-        </div>
-
-        <Link href="/admin/approvals">
-          <Button variant="outline" size="sm">
-            Review HITL Queue
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Button>
-        </Link>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Industry skill-gap and predictive AI agents"
+        description="Powered by Google Gemini with deterministic fallbacks. Every recommendation includes plain-language factors and routes to HITL review before affecting students."
+        guideSummary="Run either agent live to scan tenant JDs or forecast 6-month placement readiness while enforcing DPDP minor exclusions."
+        guidePoints={[
+          'Industry Skill-Gap Profiler compares active campus JDs against verified student skills and stages a targeted workshop proposal.',
+          'Predictive Placement Analytics automatically excludes under-18 students lacking parental consent (DPDP Act Section 9) and never labels anyone failing or at-risk autonomously.',
+          'Both agents write structured proposals to the HITL Approval Inbox and gracefully fall back deterministically if Gemini API keys are rate-limited.',
+        ]}
+        actions={
+          <Link href="/admin/approvals">
+            <Button variant="outline" size="sm">
+              Review HITL Queue
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
+        }
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {/* Agent 1: Industry Skill-Gap Profiler */}
