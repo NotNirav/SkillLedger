@@ -1,12 +1,19 @@
-export default function HomePage() {
-  return (
-    <main className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
-      <div className="max-w-lg w-full border border-border bg-surface rounded-[var(--radius-lg)] p-6">
-        <h1 className="text-2xl font-semibold tracking-tight">SkillLedger</h1>
-        <p className="mt-2 text-sm text-muted">
-          Agentic Placement Intelligence Platform — Initializing workspace.
-        </p>
-      </div>
-    </main>
-  );
+import { getAuthenticatedContext, getDefaultRedirectForRole } from '@/lib/auth-context';
+import { LandingPortal } from '@/components/landing/landing-portal';
+
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const ctx = await getAuthenticatedContext();
+
+  const activeSession = ctx
+    ? {
+        fullName: ctx.profile.full_name,
+        role: ctx.profile.role,
+        tenantName: ctx.profile.tenant?.name ?? 'College Tenant',
+        redirectPath: getDefaultRedirectForRole(ctx.profile.role),
+      }
+    : null;
+
+  return <LandingPortal activeSession={activeSession} />;
 }
